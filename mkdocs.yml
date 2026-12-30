@@ -1,0 +1,21 @@
+site_name: 号卡同创助手
+site_description: README 即站点页面 · 说明教程与效果演示
+site_url: https://hk.yxtcfw.cn/
+docs_dir: docs
+site_dir: site
+use_directory_urls: false
+theme:
+  name: mkdocs
+  # 官方简体中文语言包由 mkdocs[i18n]（含 babel）提供；仅装 mkdocs 会静默退回英文
+  locale: zh_CN
+  # 官方 lunr.zh.js 依赖 Node 的 @node-rs/jieba，浏览器无法分词；仅保留 MkDocs 生成的索引
+  search_index_only: true
+markdown_extensions:
+  - toc:
+      permalink: true
+extra_css:
+  - assets/code-copy.css
+extra_javascript:
+  - assets/code-copy.js
+  - assets/i18n-zh.js
+  - assets/zh-search.js

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{TITLE}}</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: #f0f2f5;
+  color: #1f2329;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background: #fff;
+  box-shadow: 0 4px 20px rgba(0,0,0,.06);
+}
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: #fff;
+  border-bottom: 1px solid #eef0f3;
+}
+.brand { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: #1677ff; }
+.brand::before { content: ''; width: 3px; height: 16px; border-radius: 2px; background: linear-gradient(180deg,#1890ff,#40a9ff); }
+.back { font-size: 13px; color: #1677ff; text-decoration: none; white-space: nowrap; }
+.back:hover { text-decoration: underline; }
+.hero { padding: 20px 16px 12px; }
+.hero h1 { font-size: 21px; line-height: 1.35; color: #14171a; }
+.hero p { margin-top: 6px; font-size: 13px; color: #646a73; }
+.stats { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.stat { font-size: 12px; color: #1677ff; background: #eef5ff; border: 1px solid #d6e4ff; border-radius: 6px; padding: 3px 9px; }
+.controls { padding: 0 16px 14px; position: sticky; top: 49px; z-index: 4; background: #fff; }
+.search { width: 100%; padding: 10px 12px; font-size: 14px; border: 1px solid #d9dde2; border-radius: 8px; outline: none; }
+.search:focus { border-color: #1677ff; box-shadow: 0 0 0 2px rgba(22,119,255,.12); }
+.segments { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.seg-btn {
+  font-size: 13px; padding: 5px 12px; border-radius: 16px; cursor: pointer;
+  border: 1px solid #d9dde2; background: #fff; color: #4e5969;
+}
+.seg-btn.active { background: #1677ff; border-color: #1677ff; color: #fff; }
+.content { padding: 0 16px 32px; }
+.segment { margin-bottom: 22px; }
+.segment-title { font-size: 15px; font-weight: 600; color: #1677ff; margin: 10px 0 12px; padding-left: 9px; border-left: 3px solid #1677ff; }
+.group { margin-bottom: 12px; border: 1px solid #eaedf0; border-radius: 10px; overflow: hidden; }
+.group > summary {
+  cursor: pointer; list-style: none; padding: 11px 14px; font-size: 14px; font-weight: 600;
+  background: #f7f9fb; color: #1f2329; display: flex; justify-content: space-between; align-items: center;
+}
+.group > summary::-webkit-details-marker { display: none; }
+.group > summary::after { content: '▾'; color: #8f959e; font-size: 12px; }
+.group[open] > summary::after { content: '▴'; }
+.group-count { font-size: 12px; color: #8f959e; font-weight: 400; margin-left: auto; margin-right: 8px; }
+.item { border-top: 1px solid #f0f1f3; }
+.item > summary {
+  cursor: pointer; list-style: none; padding: 11px 14px; font-size: 14px; color: #1f2329;
+  display: flex; gap: 8px; align-items: flex-start;
+}
+.item > summary::-webkit-details-marker { display: none; }
+.qmark { flex: none; font-size: 11px; font-weight: 700; color: #1677ff; background: #eef5ff; border-radius: 4px; padding: 1px 5px; margin-top: 2px; }
+.item-body { padding: 0 14px 12px 14px; font-size: 13.5px; color: #4e5969; white-space: pre-wrap; overflow-wrap: anywhere; }
+.item-body a { color: #1677ff; font-size: 12px; text-decoration: none; }
+.item-body a:hover { text-decoration: underline; }
+.src { display: inline-block; margin-top: 8px; font-size: 12px; color: #8f959e; }
+mark { background: #ffe58f; color: inherit; padding: 0 2px; border-radius: 2px; }
+.empty { display: none; padding: 36px 16px; text-align: center; color: #8f959e; font-size: 14px; }
+.footer { padding: 16px; border-top: 1px solid #eef0f3; font-size: 12px; color: #8f959e; text-align: center; }
+.footer a { color: #1677ff; text-decoration: none; }
+@media (max-width: 520px) {
+  .hero h1 { font-size: 19px; }
+  .controls { top: 47px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="topbar">
+    <span class="brand">号卡同创助手 · 办卡必看 FAQ</span>
+    <a class="back" href="{{BACK_HREF}}">返回首页</a>
+  </header>
+  <section class="hero">
+    <h1>{{TITLE}}</h1>
+    <p>结构化数据契约 <code>{{SCHEMA}}</code>：由 skill 输出 FAQ 数据，脚本模板渲染本页；搜索与折叠交互在本页内完成。</p>
+    <div class="stats" id="stats"></div>
+  </section>
+  <section class="controls">
+    <input class="search" id="faq-search" type="search" placeholder="搜索问题或回答，如：首充、实名、注销" autocomplete="off">
+    <div class="segments" id="segments"></div>
+  </section>
+  <main class="content" id="faq-root"></main>
+  <div class="empty" id="empty">没有搜索到相关 FAQ，试试「首充」「实名」「注销」等关键词。</div>
+  <footer class="footer">
+    资费与办理条件以运营商官方实时审核及下单页公示为准 ·
+    <a href="https://hk.yxtcfw.cn/h5/flowcard.html">办理入口</a>
+  </footer>
+</div>
+<script>
+const FAQ_DATA = {{DATA_JSON}};
+const SEGMENTS = Array.isArray(FAQ_DATA.segments) ? FAQ_DATA.segments : [];
+const ALL = SEGMENTS.map(segment => ({
+  segment,
+  groups: (Array.isArray(segment.groups) ? segment.groups : []).map(group => ({
+    group,
+    items: Array.isArray(group.items) ? group.items : []
+  }))
+}));
+let activeSegment = 'all';
+
+function escapeHtml(s) {
+  return String(s == null ? '' : s)
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+function highlight(text, query) {
+  const safe = escapeHtml(text);
+  const q = query.trim();
+  if (!q) return safe;
+  const parts = q.split(/\s+/).filter(Boolean).map(p => p.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  if (!parts.length) return safe;
+  return safe.replace(new RegExp('(' + parts.join('|') + ')', 'gi'), '<mark>$1</mark>');
+}
+function match(item, query) {
+  const q = query.trim().toLowerCase();
+  if (!q) return true;
+  return q.split(/\s+/).filter(Boolean).every(term =>
+    (item.question + ' ' + item.answer).toLowerCase().includes(term.toLowerCase()));
+}
+function renderStats() {
+  const total = ALL.reduce((n, s) => n + s.groups.reduce((m, g) => m + g.items.length, 0), 0);
+  const official = ALL[0] ? ALL[0].groups.reduce((m, g) => m + g.items.length, 0) : 0;
+  const manual = ALL[1] ? ALL[1].groups.reduce((m, g) => m + g.items.length, 0) : 0;
+  const parts = ['共 ' + total + ' 条'];
+  if (ALL[0]) parts.push(ALL[0].segment.label + ' ' + official + ' 条');
+  if (ALL[1]) parts.push(ALL[1].segment.label + ' ' + manual + ' 条');
+  document.getElementById('stats').innerHTML = parts.map(p => '<span class="stat">' + escapeHtml(p) + '</span>').join('');
+}
+function renderSegments() {
+  const box = document.getElementById('segments');
+  const opts = [{ id: 'all', label: '全部' }].concat(SEGMENTS.map(s => ({ id: s.id, label: s.label })));
+  box.innerHTML = opts.map(o =>
+    '<button type="button" class="seg-btn' + (o.id === activeSegment ? ' active' : '') +
+    '" data-seg="' + escapeHtml(o.id) + '">' + escapeHtml(o.label) + '</button>').join('');
+}
+function render() {
+  const query = document.getElementById('faq-search').value;
+  const root = document.getElementById('faq-root');
+  let shown = 0;
+  const html = ALL.filter(s => activeSegment === 'all' || s.segment.id === activeSegment).map(s => {
+    const groupsHtml = s.groups.map(g => {
+      const items = g.items.filter(it => match(it, query));
+      if (!items.length) return '';
+      shown += items.length;
+      const itemsHtml = items.map(it => {
+        const src = it.sourceUrl ? ' · <a href="' + escapeHtml(it.sourceUrl) +
+          '" target="_blank" rel="noopener">查看来源</a>' : '';
+        return '<details class="item"><summary><span class="qmark">Q</span><span>' +
+          highlight(it.question, query) + '</span></summary><div class="item-body">' +
+          highlight(it.answer, query) + '<div class="src">来源：' + escapeHtml(it.source) +
+          '（ID：' + escapeHtml(it.id) + '）' + src + '</div></div></details>';
+      }).join('');
+      return '<details class="group" open><summary><span>' + escapeHtml(g.group.label || g.group.name || '') +
+        '</span><span class="group-count">' + items.length + ' 条</span></summary>' + itemsHtml + '</details>';
+    }).join('');
+    if (!groupsHtml) return '';
+    return '<section class="segment"><h2 class="segment-title">' + escapeHtml(s.segment.label) + '</h2>' +
+      groupsHtml + '</section>';
+  }).join('');
+  root.innerHTML = html;
+  document.getElementById('empty').style.display = shown ? 'none' : 'block';
+}
+document.getElementById('faq-search').addEventListener('input', render);
+document.getElementById('segments').addEventListener('click', e => {
+  const btn = e.target.closest('.seg-btn');
+  if (!btn) return;
+  activeSegment = btn.dataset.seg;
+  renderSegments();
+  render();
+});
+renderStats();
+renderSegments();
+render();
+</script>
+</body>
+</html>

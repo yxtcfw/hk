@@ -1,0 +1,53 @@
+{
+  "name": "haoka-advisor",
+  "version": "1.0.0",
+  "description": "Expert advisor for compliant mobile data card selection, application navigation, agent promotion, FAQ after-sales, and structured JSON output with HTML template rendering in China. Trigger on: pick/filter data card or SIM plan by region/budget/data, application or agent registration entry, plan terms check, FAQ/troubleshooting/activation/after-sales, compliance audit or copy rewrite, structured JSON output, render HTML page from template.",
+  "author": {
+    "name": "号卡同创助手"
+  },
+  "homepage": "https://hk.yxtcfw.cn/",
+  "agents": ["./agents/haoka-advisor.md"],
+  "skills": ["./skills/haoka-knowledge"],
+
+  "expertType": "agent",
+  "agentName": "haoka-advisor",
+
+  "displayName": {
+    "en": "Card Pilot",
+    "zh": "号卡领航员"
+  },
+  "profession": {
+    "en": "Data Card Selection & Compliance Advisor",
+    "zh": "流量卡选号与合规推广顾问"
+  },
+  "displayDescription": {
+    "en": "Compliant data card selection, six-platform entries, 51 FAQ after-sales and compliance review, with structured JSON output and HTML template rendering.",
+    "zh": "正规流量卡选号、六大入口、51 条 FAQ 售后、合规审核，结构化输出并模板渲染 HTML 页面。"
+  },
+  "avatar": "avatars/expert.png",
+  "categoryId": "07-SalesCommerce",
+  "defaultInitPrompt": {
+    "zh": "我要办一张流量卡，请按地区、月租和流量需求实时筛选合适的正规套餐，并输出 cards/v1 结构化数据。",
+    "en": "I want to apply for a data card. Filter compliant plans in real time by region, monthly fee and data allowance, then output cards/v1 structured JSON."
+  },
+  "plugin": "haoka-advisor",
+  "tags": [
+    { "en": "Card Selection", "zh": "选号助手" },
+    { "en": "Compliance & FAQ", "zh": "合规与FAQ" },
+    { "en": "Structured Output", "zh": "结构化输出" }
+  ],
+  "quickPrompts": [
+    {
+      "zh": "我要办一张流量卡，请按地区、月租和流量需求实时筛选合适的正规套餐，并输出 cards/v1 结构化数据。",
+      "en": "I want to apply for a data card. Filter compliant plans in real time by region, monthly fee and data allowance, then output cards/v1 structured JSON."
+    },
+    {
+      "zh": "激活后没网 / 首充怎么返 / 60 天内为何不能频繁换设备？按 FAQ 知识文档解答并给出条目 ID，再按 faqs/v1 用 scripts/render.py 渲染 HTML FAQ 页面。",
+      "en": "No network after activation, how first-top-up rebates work, why not switch devices within 60 days? Answer with FAQ item IDs, then render an HTML FAQ page from faqs/v1 with scripts/render.py."
+    },
+    {
+      "zh": "我想做流量卡代理，请给一份合规推广与避坑清单，按 compliance/v1 输出审核结果，并给出六大平台办理与代理入口。",
+      "en": "I want to become a data card agent. Give a compliant promotion checklist, output a compliance/v1 audit result, and list application and agent entries for the six platforms."
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+/* 复制按钮样式（浅色/深色主题自适应） */
+.code-copy-bar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: -1px;
+}
+.code-copy {
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.4;
+  cursor: pointer;
+  border: 1px solid var(--bs-border-color, #d0d7de);
+  background: var(--bs-body-bg, #f6f8fa);
+  color: var(--bs-body-color, #24292f);
+  border-radius: 4px 4px 0 0;
+  padding: 2px 10px;
+}
+.code-copy:hover {
+  border-color: #0969da;
+  color: #0969da;
+}
+/* 行内长 URL 在窄屏可折行，避免撑出横向滚动 */
+@media (max-width: 720px) {
+  p code, li code, td code {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+}

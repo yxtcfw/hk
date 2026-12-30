@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{TITLE}}</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{
+  --paper:#F7F2E9;--surface:#FFFCF6;--ink:#1F1B18;--muted:#7A6F66;--line:#E7DDD0;
+  --accent:#F05D3E;--accent-soft:#FFE2D6;--accent-deep:#C94124;
+  --good:#12805C;--good-soft:#DDF3EA;--warn:#B45309;--warn-soft:#FEF0D9;
+  --shadow:0 8px 26px rgba(80,58,40,.08);--radius:16px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--paper);color:var(--ink);line-height:1.6;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:920px;margin:0 auto;padding:0 14px 52px}
+.topbar{
+  position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;
+  gap:10px;padding:11px 14px;background:rgba(255,252,246,.92);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px}
+.brand i{display:inline-block;width:4px;height:17px;border-radius:3px;background:linear-gradient(180deg,var(--accent),#FF9B7D)}
+.topbar .links{display:flex;gap:14px;font-size:13px;color:var(--muted)}
+.topbar .links a:hover{color:var(--accent)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;cursor:pointer;
+  border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  border-radius:10px;padding:8px 13px;font-size:13px;font-weight:600;line-height:1.2;
+  transition:transform .15s ease,background .15s ease;
+}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-deep)}
+.btn.sm{padding:6px 10px;font-size:12px}
+.hero{
+  margin-top:16px;background:linear-gradient(135deg,#FFF9F1,#FFEBDD);
+  border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--shadow);
+  display:flex;gap:16px;align-items:flex-start;flex-wrap:wrap;
+}
+.avatar{
+  width:76px;height:76px;border-radius:18px;object-fit:cover;flex:none;
+  border:2px solid #fff;box-shadow:0 6px 18px rgba(80,58,40,.15);background:var(--accent-soft);
+}
+.hero-main{flex:1;min-width:220px}
+.hero-name{font-size:21px;font-weight:800;letter-spacing:.2px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hero-name small{font-size:12px;font-weight:600;color:var(--muted)}
+.hero-prof{font-size:13px;color:var(--accent-deep);font-weight:600;margin-top:2px}
+.hero-sum{font-size:13.5px;color:#5C524A;margin-top:8px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.tag{font-size:11.5px;padding:3px 9px;border-radius:999px;background:#fff;border:1px solid var(--line);color:#5C524A}
+.hero-cta{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
+.site-strip{
+  display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;
+}
+.site-strip a{
+  display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:600;
+  padding:7px 11px;border-radius:10px;background:var(--surface);border:1px solid var(--line);
+  color:#4A4038;transition:border-color .15s,color .15s;
+}
+.site-strip a:hover{border-color:var(--accent);color:var(--accent)}
+.site-strip a b{color:var(--accent);font-weight:700}
+.panel{
+  margin-top:14px;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);
+}
+.panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.panel-head h2{font-size:15px;font-weight:800;display:flex;align-items:center;gap:7px}
+.panel-head h2 i{width:6px;height:16px;border-radius:3px;background:var(--accent);display:inline-block}
+.panel-head .meta{font-size:12px;color:var(--muted)}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:10px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field label{font-size:11.5px;color:var(--muted);font-weight:600}
+.field input,.field select{
+  width:100%;font:inherit;font-size:13px;color:var(--ink);padding:7px 9px;
+  border:1px solid var(--line);border-radius:9px;background:#fff;outline:none;
+}
+.field input:focus,.field select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{
+  font-size:12px;padding:5px 11px;border-radius:999px;cursor:pointer;
+  border:1px solid var(--line);background:#fff;color:#5C524A;user-select:none;
+}
+.chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent-deep);font-weight:700}
+.bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin-top:12px;padding-top:12px;border-top:1px dashed var(--line);
+}
+.toggles{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:#5C524A}
+.toggles label{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.toggles input{accent-color:var(--accent)}
+.count{font-size:13px;color:var(--muted)}
+.count b{color:var(--accent-deep);font-size:16px}
+.api-bar{
+  display:none;margin-top:10px;padding:8px 11px;border-radius:10px;font-size:12px;
+  background:#EEF6FF;border:1px solid #CFE2FF;color:#2B4C7E;line-height:1.6;
+}
+.api-bar.show{display:block}
+.api-bar b{color:#15427A}
+.api-bar code{font:11.5px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#fff;border:1px solid #CFE2FF;border-radius:5px;padding:1px 5px;color:#15427A;word-break:break-all}
+.api-bar.loading{background:#FFF8EA;border-color:#FDE3B0;color:#8A5A00}
+.api-bar.error{background:#FFF0ED;border-color:#FFD0C4;color:#A8321C}
+.api-bar .hint{color:#667085;font-size:11.5px}
+.sortbox{display:flex;align-items:center;gap:6px;font-size:12.5px;color:var(--muted)}
+.sortbox select{font:inherit;font-size:12.5px;padding:5px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.result-head{display:flex;align-items:center;justify-content:space-between;margin:20px 2px 10px;gap:10px;flex-wrap:wrap}
+.result-head h2{font-size:16px;font-weight:800}
+.result-head .hint{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:15px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:9px;
+  transition:transform .15s ease;
+}
+.card:hover{transform:translateY(-2px)}
+.card.mainpush{border-color:var(--accent);box-shadow:0 10px 30px rgba(240,93,62,.16)}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.card-title{font-size:15px;font-weight:800;line-height:1.35}
+.badge{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.badge.push{background:var(--accent);color:#fff}
+.badge.src{background:#F0E9DF;color:#6B5F54}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:7px}
+.metric{background:#FAF6EE;border-radius:9px;padding:7px 8px}
+.metric .k{display:block;font-size:10.5px;color:var(--muted)}
+.metric .v{display:block;font-size:14px;font-weight:800}
+.metric .v.accent{color:var(--accent-deep)}
+.evidence{font-size:12px;color:#5C524A;background:#FAF6EE;border-radius:9px;padding:8px 10px}
+.evidence b{color:var(--ink)}
+.verdict{font-size:12.5px;color:#5C524A}
+.checks{font-size:11.5px;color:var(--warn);background:var(--warn-soft);border-radius:9px;padding:7px 10px}
+.card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.score{font-size:11.5px;color:var(--muted)}
+.empty{
+  text-align:center;padding:36px 20px;background:var(--surface);border:1px dashed var(--line);
+  border-radius:var(--radius);color:var(--muted);font-size:14px;
+}
+.empty b{display:block;font-size:16px;color:var(--ink);margin-bottom:6px}
+.footer{margin-top:28px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);text-align:center;line-height:1.9}
+.footer a{color:var(--accent-deep);font-weight:600}
+.footer a:hover{text-decoration:underline}
+/* 人工交互筛选弹出层 */
+.toolbar{
+  margin-top:14px;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:13px 16px;box-shadow:var(--shadow);
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.toolbar .tb-left{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+.toolbar h2{font-size:15px;font-weight:800;display:flex;align-items:center;gap:7px}
+.toolbar h2 i{width:6px;height:16px;border-radius:3px;background:var(--accent);display:inline-block}
+.summary{font-size:12px;color:var(--muted);line-height:1.6;word-break:break-all}
+.summary b{color:var(--accent-deep)}
+.toolbar .tb-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.toolbar .count{font-size:12.5px}
+.modal-mask{
+  position:fixed;inset:0;z-index:60;display:none;align-items:center;justify-content:center;
+  padding:16px;background:rgba(31,27,24,.52);backdrop-filter:blur(3px);
+}
+.modal-mask.show{display:flex}
+.modal{
+  width:min(700px,100%);max-height:90vh;overflow-y:auto;-webkit-overflow-scrolling:touch;
+  background:var(--surface);border:1px solid var(--line);border-radius:20px;
+  box-shadow:0 24px 70px rgba(31,27,24,.28);padding:18px 18px 16px;
+  animation:pop .18s ease;
+}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+.modal-head h2{font-size:16px;font-weight:800;display:flex;align-items:center;gap:7px}
+.modal-head h2 i{width:6px;height:17px;border-radius:3px;background:var(--accent);display:inline-block}
+.modal-close{
+  width:32px;height:32px;flex:none;border:1px solid var(--line);background:#fff;border-radius:9px;
+  cursor:pointer;font-size:20px;line-height:1;color:var(--muted);display:inline-flex;align-items:center;justify-content:center;
+}
+.modal-close:hover{border-color:var(--accent);color:var(--accent)}
+.modal-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  margin-top:14px;padding-top:12px;border-top:1px solid var(--line);
+}
+body.modal-open{overflow:hidden}
+@media(max-width:520px){
+  .hero{padding:16px}.avatar{width:62px;height:62px}.hero-name{font-size:18px}
+  .topbar .links a:not(:first-child){display:none}
+  .modal-mask{align-items:flex-end;padding:0}
+  .modal{width:100%;max-height:92vh;border-radius:20px 20px 0 0;padding:16px 14px 14px}
+}
+</style>
+</head>
+<body>
+<div class="topbar">
+  <span class="brand"><i></i><span id="brand-name">号卡领航员</span></span>
+  <nav class="links" id="top-links"></nav>
+</div>
+
+<div class="wrap">
+  <section class="hero" id="expert-hero"></section>
+  <nav class="site-strip" id="site-strip"></nav>
+
+  <section class="toolbar">
+    <div class="tb-left">
+      <h2><i></i>人工交互筛选</h2>
+      <div class="summary" id="summary"></div>
+    </div>
+    <div class="tb-right">
+      <span class="count" id="count"></span>
+      <button type="button" class="btn primary" id="open-filter">筛选条件</button>
+    </div>
+    <div class="api-bar" id="api-bar" style="flex-basis:100%"></div>
+  </section>
+
+  <div class="modal-mask" id="filter-mask" role="dialog" aria-modal="true" aria-label="人工交互筛选">
+    <div class="modal">
+      <div class="modal-head">
+        <h2><i></i>人工交互筛选</h2>
+        <button type="button" class="modal-close" id="close-filter" aria-label="关闭">&times;</button>
+      </div>
+      <div class="filters">
+        <div class="field"><label>关键词</label><input id="f-kw" type="search" placeholder="卡名 / 平台 / 运营商"></div>
+        <div class="field"><label>收货省份</label><select id="f-prov"><option value="">不限</option></select></div>
+        <div class="field"><label>收货城市</label><select id="f-city"><option value="">不限</option></select></div>
+        <div class="field"><label>年龄</label><input id="f-age" type="number" min="1" max="99" placeholder="如 30"></div>
+        <div class="field"><label>月租上限（元）</label><input id="f-fee" type="number" min="0" placeholder="如 29"></div>
+        <div class="field"><label>通用流量下限（G）</label><input id="f-flow" type="number" min="0" placeholder="如 100"></div>
+        <div class="field"><label>通话下限（分钟）</label><input id="f-voice" type="number" min="0" placeholder="如 100"></div>
+      </div>
+      <div class="chips" id="op-chips"></div>
+      <div class="chips" id="src-chips"></div>
+      <div class="bar">
+        <div class="toggles">
+          <label><input type="checkbox" id="f-hard" checked> 地区+年龄硬门槛（不降级）</label>
+          <label><input type="checkbox" id="f-strict"> 严格过滤软条件（月租/流量/通话）</label>
+          <label><input type="checkbox" id="f-push"> 只看主推</label>
+        </div>
+        <div class="sortbox">排序
+          <select id="f-sort">
+            <option value="success">办理成功率</option>
+            <option value="push">主推优先</option>
+            <option value="value">性价比</option>
+            <option value="fee">月租从低到高</option>
+            <option value="flow">流量从高到低</option>
+          </select>
+          <button type="button" class="btn sm" id="f-reset">重置</button>
+        </div>
+      </div>
+      <div class="api-bar" id="api-bar-modal"></div>
+      <div class="modal-foot">
+        <span class="meta" id="source-meta"></span>
+        <button type="button" class="btn primary sm" id="apply-filter">查看结果</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="result-head">
+    <h2>符合条件的数据条目</h2>
+    <span class="hint" id="result-hint"></span>
+  </div>
+  <div class="grid" id="result"></div>
+
+  <footer class="footer" id="footer"></footer>
+</div>
+
+<script>
+const DATA = {{DATA_JSON}};
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null || s === '' ? '' : s)
+  .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+  .replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+const num = v => (v === '' || v == null) ? null : Number(v);
+const ALLOW = ['发全国','全国发货','可发全国','全国可发','全国'];
+const hard = DATA.hardGateConfig || {};
+const AREAS = Array.isArray(DATA.areas) ? DATA.areas : [];
+let ITEMS = Array.isArray(DATA.items) ? DATA.items : [];
+const EXPERT = DATA.expert || {};
+const SITE = DATA.site || {};
+const API = DATA.api || { enabled: false, endpoint: '' };
+let activeOps = new Set(), activeSrcs = new Set();
+let apiState = { live: false, params: null, upstream: null, note: '' };
+
+function renderStatic(){
+  document.title = DATA.title || '{{TITLE}}';
+  $('brand-name').textContent = EXPERT.name || '号卡领航员';
+  $('top-links').innerHTML = [
+    SITE.home ? '<a href="'+esc(SITE.home)+'">站点首页</a>' : '',
+    SITE.faq ? '<a href="'+esc(SITE.faq)+'">办卡必看 FAQ</a>' : '',
+    '<a href="{{BACK_HREF}}">返回</a>'
+  ].join('');
+  const avatar = EXPERT.avatar
+    ? '<img class="avatar" src="'+esc(EXPERT.avatar)+'" alt="'+esc(EXPERT.name||'专家')+'">'
+    : '<div class="avatar"></div>';
+  $('expert-hero').innerHTML = avatar +
+    '<div class="hero-main">' +
+      '<div class="hero-name">'+esc(EXPERT.name||'号卡领航员')+' <small>'+esc(EXPERT.nameEn||'Card Pilot')+'</small></div>' +
+      '<div class="hero-prof">'+esc(EXPERT.profession||'流量卡选号与合规推广顾问')+'</div>' +
+      '<p class="hero-sum">'+esc(EXPERT.summary||'')+'</p>' +
+      '<div class="tags">'+ (EXPERT.tags||[]).map(t=>'<span class="tag">'+esc(t)+'</span>').join('') +'</div>' +
+      '<div class="hero-cta">' +
+        (SITE.home ? '<a class="btn primary" href="'+esc(SITE.home)+'">进入站点首页</a>' : '') +
+        (SITE.apply ? '<a class="btn" href="'+esc(SITE.apply)+'">办理入口</a>' : '') +
+        (SITE.agent ? '<a class="btn" href="'+esc(SITE.agent)+'">代理注册</a>' : '') +
+      '</div>' +
+    '</div>';
+  const strip = [];
+  if (SITE.faq) strip.push('<a href="'+esc(SITE.faq)+'"><b>FAQ</b> 办卡必看 51 条</a>');
+  (SITE.platforms||[]).forEach(p=>{
+    if (p.url) strip.push('<a href="'+esc(p.url)+'" target="_blank" rel="noopener">'+esc(p.label)+'</a>');
+  });
+  $('site-strip').innerHTML = strip.join('');
+  $('source-meta').textContent = DATA.sourceNote || (DATA.mode === 'site' ? '站点数据快照' : 'Skill 实时取数');
+  $('result-hint').textContent = DATA.hardHint || '地区与年龄为硬门槛不降级；其余条件默认软降权';
+  $('footer').innerHTML =
+    '资费、禁发地区与办理条件以运营商官方实时审核及下单页公示为准 · 不做「确定可发」断言<br>' +
+    (SITE.home ? '<a href="'+esc(SITE.home)+'">'+esc(EXPERT.name||'号卡领航员')+'站点</a> · ' : '') +
+    (SITE.faq ? '<a href="'+esc(SITE.faq)+'">办卡必看 FAQ</a> · ' : '') +
+    (SITE.agent ? '<a href="'+esc(SITE.agent)+'">代理注册</a>' : '');
+  // 省份下拉
+  AREAS.forEach(a=>{
+    $('f-prov').insertAdjacentHTML('beforeend','<option value="'+esc(a[0])+'">'+esc(a[1]||a[0])+'</option>');
+  });
+  refreshChips();
+  // 回填查询条件
+  const q = DATA.query || {};
+  if (q.province && q.province !== '全国') $('f-prov').value = q.province;
+  if (q.city && q.city !== '全市') $('f-city').value = q.city;
+  syncCities();
+  if (q.age != null) $('f-age').value = q.age;
+  if (q.maxFee != null) $('f-fee').value = q.maxFee;
+  if (q.minFlow != null) $('f-flow').value = q.minFlow;
+  if (q.minVoice != null) $('f-voice').value = q.minVoice;
+}
+function refreshChips(){
+  const ops = {}, srcs = {};
+  ITEMS.forEach(it=>{
+    if (it.operator) ops[it.operator] = (ops[it.operator]||0)+1;
+    if (it.sourceName) srcs[it.sourceName] = (srcs[it.sourceName]||0)+1;
+  });
+  const keepOps = new Set(activeOps), keepSrcs = new Set(activeSrcs);
+  $('op-chips').innerHTML = Object.keys(ops).sort().map(k=>
+    '<span class="chip'+(keepOps.has(k)?' on':'')+'" data-op="'+esc(k)+'">'+esc(k)+' '+ops[k]+'</span>').join('');
+  $('src-chips').innerHTML = Object.keys(srcs).sort().map(k=>
+    '<span class="chip'+(keepSrcs.has(k)?' on':'')+'" data-src="'+esc(k)+'">'+esc(k)+' '+srcs[k]+'</span>').join('');
+}
+function setApiBar(cls, html){
+  ['api-bar','api-bar-modal'].forEach(id=>{
+    const bar = $(id);
+    if (!bar) return;
+    bar.className = 'api-bar show' + (cls ? ' ' + cls : '');
+    bar.innerHTML = html;
+  });
+}
+function currentRegionParams(){
+  const p = $('f-prov').value, c = $('f-city').value;
+  return { province: p || '全国', city: (c && c !== '全市') ? c : '全市' };
+}
+function fetchByApi(){
+  if (!API.enabled || !API.endpoint) return;
+  if (location.protocol !== 'http:' && location.protocol !== 'https:') return;
+  const reg = currentRegionParams();
+  const qs = new URLSearchParams();
+  Object.keys(reg).forEach(k=>{ if (reg[k]) qs.set(k, reg[k]); });
+  const softFields = [['age','f-age'],['maxFee','f-fee'],['minFlow','f-flow'],['minVoice','f-voice']];
+  softFields.forEach(([key,id])=>{
+    const v = $(id).value.trim();
+    if (v) qs.set(key, v);
+  });
+  const url = API.endpoint + (API.endpoint.indexOf('?')>=0 ? '&' : '?') + qs.toString();
+  setApiBar('loading', '正在通过 API 参数实时取数：<code>'+esc(url)+'</code> …');
+  fetch(url, { cache: 'no-store' })
+    .then(res=>{ if(!res.ok) throw new Error('HTTP '+res.status); return res.json(); })
+    .then(doc=>{
+      if (doc.error) throw new Error(doc.error);
+      ITEMS = Array.isArray(doc.items) ? doc.items : [];
+      apiState = { live: true, params: reg, upstream: doc.upstreamRequests || [], note: doc.sourceNote || '' };
+      refreshChips();
+      render();
+      const up = (doc.upstreamRequests || []).filter(r=>r.requestParams && Object.keys(r.requestParams).length)
+        .map(r=>r.source+':'+Object.keys(r.requestParams).map(k=>k+'='+r.requestParams[k]).join('&'));
+      setApiBar('', '<b>地区筛选已走 API 参数</b> · 请求 <code>'+esc(url)+'</code>' +
+        (up.length ? '<br>上游实际参数：<code>'+esc(up.join(' | '))+'</code>' : '') +
+        '<br><span class="hint">返回 '+ITEMS.length+' 条；地区/年龄由接口权威口径筛选，其余条件本地交互。</span>');
+    })
+    .catch(err=>{
+      apiState = { live: false, params: null, upstream: null, note: '' };
+      render();
+      setApiBar('error', 'API 取数失败（'+esc(err.message)+'），已回退内嵌快照并按本地规则筛选；' +
+        '如需真实 API 参数筛选请启动本地服务或接入站点 /api/pick。');
+    });
+}
+function syncCities(){
+  const short = $('f-prov').value;
+  const row = AREAS.find(a=>a[0]===short);
+  const cities = (row && Array.isArray(row[2])) ? row[2] : [];
+  const cur = $('f-city').value;
+  $('f-city').innerHTML = '<option value="">不限</option>' +
+    (cities[0]==='全市' ? '' : cities.map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join(''));
+  if (cities.includes(cur)) $('f-city').value = cur;
+}
+function regionGate(it, prov, city){
+  // 与后端 region_age_hard_gate 同口径：正向可发证据 + 禁发否决
+  if (!prov) return true;
+  const g = it.gate || {};
+  const deny = (g.denyText||'') + ' ' + (g.forbiddenText||'') + ' ' + (g.areaText||'');
+  const aliases = (hard.aliases && hard.aliases[prov]) || [prov];
+  const targets = city && city !== '全市' ? [city, ...aliases] : aliases;
+  // 禁发命中（含省名或本市名）
+  if (targets.some(t=>t && deny.includes(t)) && !ALLOW.some(m=>deny.includes(m))) return false;
+  // shipped 白名单精确判定
+  if (Array.isArray(g.shipAreas) && g.shipAreas.length){
+    return g.shipAreas.some(s=>targets.some(t=>t && (s===t || s.includes(t))));
+  }
+  const allow = (g.allowText||'') + ' ' + (g.areaText||'');
+  if (ALLOW.some(m=>(allow+' '+deny).includes(m))) return true;
+  return targets.some(t=>t && allow.includes(t));
+}
+function ageGate(it, age){
+  if (age == null) return true;
+  if (it.ageMin == null || it.ageMax == null) return false;
+  return it.ageMin <= age && age <= it.ageMax;
+}
+function softMatch(it, fee, flow, voice, op){
+  let ok = true;
+  if (fee != null && !(it.monthlyFee != null && it.monthlyFee <= fee)) ok = false;
+  if (flow != null && !(it.generalFlow != null && it.generalFlow >= flow)) ok = false;
+  if (voice != null && !(it.voiceMinutes != null && it.voiceMinutes >= voice)) ok = false;
+  if (op && !(it.operator||'').includes(op)) ok = false;
+  return ok;
+}
+function softScore(it, fee, flow, voice, op){
+  let s = 0;
+  if (op && (it.operator||'').includes(op)) s += 3;
+  if (fee != null && it.monthlyFee != null && it.monthlyFee <= fee) s += 3;
+  if (flow != null && it.generalFlow != null && it.generalFlow >= flow) s += 2;
+  if (voice != null && it.voiceMinutes != null && it.voiceMinutes >= voice) s += 2;
+  return s;
+}
+function renderSummary(){
+  const prov = $('f-prov').value, city = $('f-city').value;
+  const age = num($('f-age').value), fee = num($('f-fee').value);
+  const flow = num($('f-flow').value), voice = num($('f-voice').value);
+  const kw = $('f-kw').value.trim();
+  const parts = [];
+  if (prov) parts.push(esc(prov) + (city && city !== '全市' ? ' / ' + esc(city) : ' 全市'));
+  else if (apiState.live) parts.push('全国口径');
+  if (age != null) parts.push(age + ' 岁');
+  if (fee != null) parts.push('≤' + fee + ' 元');
+  if (flow != null) parts.push('≥' + flow + ' G');
+  if (voice != null) parts.push('≥' + voice + ' 分钟');
+  if (kw) parts.push('关键词「' + esc(kw) + '」');
+  if (activeOps.size) parts.push('运营商：' + esc([...activeOps].join('、')));
+  if (activeSrcs.size) parts.push('平台：' + esc([...activeSrcs].join('、')));
+  if ($('f-push').checked) parts.push('只看主推');
+  const hardTxt = $('f-hard').checked ? '地区+年龄硬门槛不降级' : '未启用硬门槛';
+  $('summary').innerHTML = (parts.length ? '<b>' + parts.join(' · ') + '</b><br>' : '未设条件 · ') +
+    hardTxt + ' · 软条件默认只降权';
+}
+function render(){
+  renderSummary();
+  const kw = $('f-kw').value.trim().toLowerCase();
+  const prov = $('f-prov').value, city = $('f-city').value;
+  const age = num($('f-age').value), fee = num($('f-fee').value);
+  const flow = num($('f-flow').value), voice = num($('f-voice').value);
+  const useHard = $('f-hard').checked, strict = $('f-strict').checked;
+  const onlyPush = $('f-push').checked, sort = $('f-sort').value;
+  const op = activeOps.size ? [...activeOps][0] : '';
+
+  let list = ITEMS.filter(it=>{
+    if (kw){
+      const blob = [it.title,it.sourceName,it.operator,it.note,it.areaText].join(' ').toLowerCase();
+      if (!kw.split(/\s+/).every(t=>blob.includes(t))) return false;
+    }
+    if (activeSrcs.size && !activeSrcs.has(it.sourceName)) return false;
+    if (onlyPush && !it.mainPush) return false;
+    if (useHard){
+      // API 实时模式下地区/年龄已由接口权威参数筛选，无需本地二次文本判定；
+      // 内嵌快照/API 不可用时回退本地硬门槛规则。
+      if (!apiState.live && !regionGate(it, prov, city)) return false;
+      if (!apiState.live && !ageGate(it, age)) return false;
+    }
+    if (strict && !softMatch(it, fee, flow, voice, op)) return false;
+    return true;
+  });
+  const bonus = it => softScore(it, fee, flow, voice, op);
+  const cmp = {
+    success:(a,b)=>(b.applySuccess||0)-(a.applySuccess||0) || (b.mainPush?1:0)-(a.mainPush?1:0) || (b.valueScore||0)-(a.valueScore||0),
+    push:(a,b)=>((b.mainPushLevel||0)-(a.mainPushLevel||0)) || (b.applySuccess||0)-(a.applySuccess||0),
+    value:(a,b)=>(b.valueScore||0)-(a.valueScore||0) || (b.applySuccess||0)-(a.applySuccess||0),
+    fee:(a,b)=>(a.monthlyFee??999)-(b.monthlyFee??999),
+    flow:(a,b)=>(b.generalFlow||0)-(a.generalFlow||0)
+  }[sort] || (()=>0);
+  list.sort((a,b)=> cmp(a,b) || bonus(b)-bonus(a) || (b.infoScore||0)-(a.infoScore||0));
+
+  $('count').innerHTML = '共有 <b>'+list.length+'</b> 条' +
+    (apiState.live ? '（API 参数权威筛选：地区/年龄不降级）'
+      : (useHard && (prov||age!=null) ? '（本地地区+年龄硬门槛，不降级）' : '')) +
+    (!strict ? ' · 软条件仅影响排序，未排除候选' : ' · 严格过滤软条件');
+  if (!list.length){
+    $('result').innerHTML = '<div class="empty"><b>没有符合条件的候选</b>' +
+      (useHard && (prov||age!=null)
+        ? '地区与年龄为硬门槛、不降级，没有符合条件就是没有符合条件；可调整筛选条件后重新查看。'
+        : '请放宽上方筛选条件后重试。') + '</div>';
+    return;
+  }
+  $('result').innerHTML = list.map(it=>{
+    const badge = it.mainPush ? '<span class="badge push">★ 主推</span>' : '';
+    const src = it.sourceName ? '<span class="badge src">'+esc(it.sourceName)+'</span>' : '';
+    const m = (k,v,accent)=>'<div class="metric"><span class="k">'+k+'</span><span class="v'+(accent?' accent':'')+'">'+esc(v==null?'—':v)+'</span></div>';
+    const href = it.url || SITE.apply || SITE.home || '';
+    const ev = [it.areaText ? '地区原文：'+it.areaText : '',
+                (it.ageMin!=null&&it.ageMax!=null) ? '年龄：'+it.ageMin+'-'+it.ageMax+' 岁' : ''].filter(Boolean).join(' · ');
+    return '<article class="card'+(it.mainPush?' mainpush':'')+'">' +
+      '<div class="card-top"><div class="card-title">'+esc(it.title)+'</div><div>'+badge+' '+src+'</div></div>' +
+      '<div class="metrics">' +
+        m('月租', it.monthlyFee!=null?it.monthlyFee+'元':null, true) +
+        m('通用流量', it.generalFlow!=null?it.generalFlow+'G':null) +
+        m('通话', it.voiceMinutes!=null?(it.voiceMinutes+'分钟'):null) +
+        m('运营商', it.operator) +
+      '</div>' +
+      (ev ? '<div class="evidence">'+esc(ev)+'</div>' : '') +
+      (it.verdict ? '<div class="verdict">'+esc(it.verdict)+'</div>' : '') +
+      (it.checks && it.checks.length ? '<div class="checks">下单核对：'+esc(it.checks.join(' · '))+'</div>' : '') +
+      '<div class="card-foot"><span class="score">' +
+        (it.applySuccess!=null?'办理成功率 '+it.applySuccess+'分':'') +
+        (it.valueScore!=null?' · 性价比 '+it.valueScore:'') +
+      '</span>' +
+      (href ? '<a class="btn primary sm" href="'+esc(href)+'" target="_blank" rel="noopener">前往办理</a>' : '') +
+      '</div></article>';
+  }).join('');
+}
+// 弹出层开关
+function openFilter(){
+  $('filter-mask').classList.add('show');
+  document.body.classList.add('modal-open');
+}
+function closeFilter(){
+  $('filter-mask').classList.remove('show');
+  document.body.classList.remove('modal-open');
+}
+$('open-filter').addEventListener('click',openFilter);
+$('close-filter').addEventListener('click',closeFilter);
+$('apply-filter').addEventListener('click',closeFilter);
+$('filter-mask').addEventListener('click',e=>{ if(e.target === $('filter-mask')) closeFilter(); });
+document.addEventListener('keydown',e=>{ if(e.key === 'Escape' && $('filter-mask').classList.contains('show')) closeFilter(); });
+
+['f-kw','f-age','f-fee','f-flow','f-voice'].forEach(id=>$(id).addEventListener('input',render));
+$('f-sort').addEventListener('change',render);
+$('f-prov').addEventListener('change',()=>{ syncCities(); $('f-city').value=''; render(); fetchByApi(); });
+$('f-city').addEventListener('change',()=>{ render(); fetchByApi(); });
+['f-hard','f-strict','f-push'].forEach(id=>$(id).addEventListener('change',render));
+$('f-reset').addEventListener('click',()=>{
+  ['f-kw','f-age','f-fee','f-flow','f-voice'].forEach(id=>$(id).value='');
+  $('f-prov').value=''; syncCities(); $('f-city').value='';
+  $('f-hard').checked=true; $('f-strict').checked=false; $('f-push').checked=false;
+  $('f-sort').value='success'; activeOps.clear(); activeSrcs.clear();
+  document.querySelectorAll('.chip.on').forEach(c=>c.classList.remove('on'));
+  apiState = { live:false, params:null, upstream:null, note:'' };
+  ['api-bar','api-bar-modal'].forEach(id=>{ $(id).className = 'api-bar'; $(id).innerHTML = ''; });
+  render(); fetchByApi();
+});
+$('op-chips').addEventListener('click',e=>{
+  const c=e.target.closest('.chip'); if(!c)return;
+  const v=c.dataset.op;
+  if(activeOps.has(v)){activeOps.delete(v);c.classList.remove('on');}
+  else{activeOps.clear();document.querySelectorAll('#op-chips .chip.on').forEach(x=>x.classList.remove('on'));activeOps.add(v);c.classList.add('on');}
+  render();
+});
+$('src-chips').addEventListener('click',e=>{
+  const c=e.target.closest('.chip'); if(!c)return;
+  const v=c.dataset.src;
+  if(activeSrcs.has(v)){activeSrcs.delete(v);c.classList.remove('on');}
+  else{activeSrcs.add(v);c.classList.add('on');}
+  render();
+});
+renderStatic();
+render();
+if (API.enabled && API.endpoint){
+  const served = location.protocol === 'http:' || location.protocol === 'https:';
+  setApiBar('', '<b>地区筛选走 API 参数</b> · ' +
+    (served
+      ? '选择省/市即请求 <code>'+esc(API.endpoint)+'?province=…&city=…</code>，把 <code>Province/City</code> 下推上游接口实时取数（地区/年龄硬门槛不降级）。'
+      : '当前为本地文件预览；启动本地服务或部署到站点后，选择省/市即通过 API 参数实时取数。'));
+}
+</script>
+</body>
+</html>
